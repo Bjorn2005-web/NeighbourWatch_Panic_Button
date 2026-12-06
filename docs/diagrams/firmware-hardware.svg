@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="660" viewBox="0 0 1000 660" role="img" aria-labelledby="title description">
+  <title id="title">NeighbourWatch firmware wiring schematic</title>
+  <desc id="description">Arduino Nano wiring for the pasted sketch: button D7, GPS SoftwareSerial D4 and D5, buzzer D8, LEDs D9 and D10, SIM800L hardware serial D0 and D1, and I2C LCD A4 and A5.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#334155"/>
+    </marker>
+    <style>
+      .box { stroke-width: 3; rx: 12; }
+      .label { font: bold 18px Arial, sans-serif; fill: #111827; }
+      .detail { font: 14px Arial, sans-serif; fill: #1f2937; }
+      .pin { font: bold 13px Arial, sans-serif; fill: #334155; }
+      .wire { fill: none; stroke: #334155; stroke-width: 3; marker-end: url(#arrow); }
+      .caption { font: 13px Arial, sans-serif; fill: #475569; }
+    </style>
+  </defs>
+  <rect width="1000" height="660" fill="#ffffff"/>
+
+  <rect class="box" x="385" y="215" width="230" height="230" fill="#dbeafe" stroke="#1d4ed8"/>
+  <text class="label" x="500" y="252" text-anchor="middle">Arduino Nano</text>
+  <text class="detail" x="500" y="286" text-anchor="middle">Panic button: D7</text>
+  <text class="detail" x="500" y="312" text-anchor="middle">GPS SoftwareSerial: D4/D5</text>
+  <text class="detail" x="500" y="338" text-anchor="middle">SIM800L Serial: D0/D1</text>
+  <text class="detail" x="500" y="364" text-anchor="middle">Buzzer D8 / LEDs D9-D10</text>
+  <text class="detail" x="500" y="390" text-anchor="middle">I2C LCD: A4/A5</text>
+  <text class="pin" x="500" y="421" text-anchor="middle">D0/D1 are shared with USB serial</text>
+
+  <rect class="box" x="50" y="75" width="245" height="105" fill="#fef3c7" stroke="#b45309"/>
+  <text class="label" x="172" y="112" text-anchor="middle">Panic button</text>
+  <text class="detail" x="172" y="141" text-anchor="middle">D7 to switch to GND</text>
+  <text class="detail" x="172" y="162" text-anchor="middle">INPUT_PULLUP</text>
+  <path class="wire" d="M295 125 H340 V250 H385"/>
+
+  <rect class="box" x="50" y="250" width="245" height="120" fill="#dcfce7" stroke="#15803d"/>
+  <text class="label" x="172" y="289" text-anchor="middle">Neo-6M GPS</text>
+  <text class="detail" x="172" y="319" text-anchor="middle">TX to D4 (Nano RX)</text>
+  <text class="detail" x="172" y="341" text-anchor="middle">RX from D5 (optional)</text>
+  <path class="wire" d="M295 305 H345 V310 H385"/>
+
+  <rect class="box" x="705" y="75" width="245" height="120" fill="#fee2e2" stroke="#b91c1c"/>
+  <text class="label" x="827" y="114" text-anchor="middle">SIM800L GSM</text>
+  <text class="detail" x="827" y="144" text-anchor="middle">TX to D0 / RX</text>
+  <text class="detail" x="827" y="166" text-anchor="middle">RX from D1 / TX</text>
+  <path class="wire" d="M615 255 H665 V137 H705"/>
+
+  <rect class="box" x="705" y="235" width="245" height="105" fill="#ede9fe" stroke="#6d28d9"/>
+  <text class="label" x="827" y="274" text-anchor="middle">16x2 I2C LCD</text>
+  <text class="detail" x="827" y="304" text-anchor="middle">SDA to A4 / SCL to A5</text>
+  <text class="detail" x="827" y="326" text-anchor="middle">I2C address 0x27</text>
+  <path class="wire" d="M615 365 H665 V285 H705"/>
+
+  <rect class="box" x="50" y="445" width="245" height="125" fill="#f3f4f6" stroke="#4b5563"/>
+  <text class="label" x="172" y="483" text-anchor="middle">Status outputs</text>
+  <text class="detail" x="172" y="513" text-anchor="middle">Buzzer: D8</text>
+  <text class="detail" x="172" y="535" text-anchor="middle">Green LED: D9 / Red LED: D10</text>
+  <text class="detail" x="172" y="557" text-anchor="middle">LEDs need series resistors</text>
+  <path class="wire" d="M385 405 H340 V500 H295"/>
+
+  <rect class="box" x="705" y="395" width="245" height="130" fill="#fffbeb" stroke="#a16207"/>
+  <text class="label" x="827" y="433" text-anchor="middle">Power</text>
+  <text class="detail" x="827" y="463" text-anchor="middle">Nano / GPS / LCD: suitable supply</text>
+  <text class="detail" x="827" y="485" text-anchor="middle">SIM800L: regulated 3.7-4.2 V</text>
+  <text class="detail" x="827" y="507" text-anchor="middle">2 A burst current, common GND</text>
+  <path class="wire" d="M615 425 H665 V460 H705"/>
+
+  <rect x="95" y="600" width="810" height="36" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text class="caption" x="500" y="623" text-anchor="middle">Check breakout-board voltage and logic-level requirements before connecting modules.</text>
+</svg>
